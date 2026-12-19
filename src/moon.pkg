@@ -1,0 +1,24 @@
+import {
+  "moonbitlang/core/archive/zip",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/http",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/async/types",
+  "moonbitlang/core/encoding/percent",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/path",
+  "moonbitlang/x/crypto",
+  "tonyfettes/url",
+}
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/archive/zip" ],
+)
+
+import {
+  "klaseca/artifacts",
+} for "test"

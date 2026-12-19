@@ -1,0 +1,66 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "klaseca/artifacts"
+
+import {
+  "moonbitlang/core/json",
+  "moonbitlang/core/path",
+}
+
+// Values
+pub fn cache_key(@json.Json) -> String
+
+pub async fn copy_file(@path.Path, @path.Path) -> Unit
+
+pub async fn host() -> Host
+
+pub async fn project_store(String, target_dir? : @path.Path, selection? : (Host, String), offline? : Bool) -> Store
+
+// Errors
+
+// Types and methods
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Archive {
+  url : String
+  sha256 : String
+  prefix : String
+}
+
+pub struct Artifact {
+  root : @path.Path
+  // private fields
+}
+pub async fn Artifact::export_to(Self, @path.Path) -> Unit
+
+pub struct Host {
+  os : String
+  arch : String
+  target : String
+}
+pub fn Host::library_arch(Self) -> String
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Layout {
+  required : Array[String]
+  export_files : Array[String]?
+}
+pub async fn Layout::inspect(Self, @path.Path) -> Artifact
+
+pub struct Store {
+  root : @path.Path
+  offline : Bool
+  // private fields
+}
+pub fn Store::Store(@path.Path, String, selection? : (Host, String), offline? : Bool) -> Self raise
+pub async fn Store::extract(Self, Archive, @path.Path) -> Unit
+pub async fn Store::fetch(Self, Archive, extension? : String) -> @path.Path
+pub async fn Store::for_reinstall(Self) -> (Self, String?)
+pub async fn Store::install(Self, @json.Json, Layout, async (@path.Path, @path.Path) -> Unit) -> Artifact
+pub async fn Store::install_build(Self, @json.Json, Layout, async (@path.Path, @path.Path, @path.Path) -> Unit) -> Artifact
+pub async fn Store::refresh(Self, @json.Json, Layout, async (@path.Path, @path.Path) -> Unit) -> Artifact
+pub async fn Store::refresh_build(Self, @json.Json, Layout, async (@path.Path, @path.Path, @path.Path) -> Unit) -> Artifact
+pub async fn Store::reinstall_build(Self, String, Layout, async (@path.Path, @path.Path) -> Unit) -> Artifact
+pub async fn Store::selected(Self, Host, String, override_path? : (String, String)) -> Artifact
+
+// Type aliases
+
+// Traits
